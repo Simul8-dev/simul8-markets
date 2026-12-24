@@ -10,6 +10,8 @@
 use utoipa::OpenApi;
 
 #[allow(dead_code)]
+mod feed_listener;
+#[allow(dead_code)]
 mod fix_venue;
 mod handlers;
 mod openapi;

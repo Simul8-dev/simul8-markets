@@ -12,8 +12,9 @@ Simul8:Markets serves the outside-world venue protocols the markets vertical
 talks to without a live venue:
 
 - the **market data venue feed**: the ITCH-style record stream (length-prefixed
-  TCP, big-endian, 1e-4 price scale) and the IDC line feed, with a deterministic
-  scripted price path (`stable`, `shock`, `rally`);
+  TCP, big-endian, 1e-4 price scale) served over a TCP listener
+  (`SIMUL8_MARKETS_ITCH_ADDR`), with a deterministic scripted price path
+  (`stable`, `shock`, `rally`);
 - the **FIX 4.2 venue / broker session**: a Logon/Heartbeat/TestRequest
   session that answers NewOrderSingle with an ExecutionReport per the scene
   (`filled`, `partial`, `rejected`, `new`);

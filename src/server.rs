@@ -67,6 +67,15 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
         .ok()
         .and_then(|v| Uuid::parse_str(v.trim()).ok());
 
+    // The ITCH venue-feed TCP listener (MKT-1): trade8:feed's `itch` adapter
+    // dials it as the venue's endpoint. Best-effort: a taken port is logged.
+    let feed_addr = std::env::var("SIMUL8_MARKETS_ITCH_ADDR").unwrap_or_default();
+    if !feed_addr.trim().is_empty() {
+        let symbol = std::env::var("SIMUL8_MARKETS_FEED_SYMBOL")
+            .unwrap_or_else(|_| crate::feed_listener::DEFAULT_SYMBOL.to_string());
+        crate::feed_listener::spawn_listener(feed_addr, symbol).await;
+    }
+
     Ok(AppState { runtime, env_id })
 }
 

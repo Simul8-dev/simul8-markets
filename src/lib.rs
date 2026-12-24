@@ -21,6 +21,8 @@
 #![deny(missing_docs)]
 #![forbid(unsafe_code)]
 
+/// The ITCH venue-feed TCP listener (MKT-1).
+pub mod feed_listener;
 /// The FIX 4.2 venue / broker session simulator (MKT-2, MKT-3).
 pub mod fix_venue;
 /// HTTP handlers: state, run recorder and health.

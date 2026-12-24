@@ -88,6 +88,7 @@ erDiagram
 
 | Endpoint | Protocol | Auth |
 |---|---|---|
+| `SIMUL8_MARKETS_ITCH_ADDR` (TCP listener) | The framed ITCH record stream (MKT-1) | the venue endpoint |
 | `POST /v1/feed/script` | ITCH scripted BBO path (MKT-1) | M2M / caller token |
 | `POST /v1/feed/itches` | One ITCH BBO record (MKT-5) | M2M / caller token |
 | `POST /v1/fix/answer` | FIX 4.2 venue answer (MKT-2/3) | M2M / caller token |
