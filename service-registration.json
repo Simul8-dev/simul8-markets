@@ -1,0 +1,17 @@
+{
+  "vertical": "simul8",
+  "services": [
+    {
+      "service_type": "simul8:markets",
+      "binary": "simul8-markets",
+      "subdomain": "markets",
+      "health_path": "/v1/health",
+      "exposure": "internal",
+      "start_priority": 30,
+      "telemetry_property": {
+        "slug": "markets",
+        "name": "Simul8:Markets Telemetry"
+      }
+    }
+  ]
+}
