@@ -294,9 +294,14 @@ pub async fn script(
     responses((status = 200, description = "The ITCH record hex")))]
 pub async fn itches(
     State(state): State<AppState>,
-    _headers: HeaderMap,
+    headers: HeaderMap,
     Json(req): Json<Value>,
-) -> Json<Value> {
+) -> Result<Json<Value>, (StatusCode, String)> {
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "venue-feed").await
+    {
+        return Err((status, msg));
+    }
     let symbol = req
         .get("symbol")
         .and_then(|v| v.as_str())
@@ -316,7 +321,7 @@ pub async fn itches(
         "built",
     )
     .await;
-    Json(json!({
+    Ok(Json(json!({
         "simulator": "venue-feed",
         "symbol": symbol,
         "kind": "itch_bbo",
@@ -324,7 +329,7 @@ pub async fn itches(
         "bytes": bytes.len(),
         "simulated": true,
         "run_id": run_id,
-    }))
+    })))
 }
 
 #[cfg(test)]

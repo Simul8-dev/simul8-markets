@@ -76,6 +76,10 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
         crate::feed_listener::spawn_listener(feed_addr, symbol).await;
     }
 
+    // Load this environment's opt-in at boot (best effort; the
+    // enabled rows below remain the gate authority).
+    simul8::runtime::boot_load_opt_in(&runtime, env_id).await;
+
     Ok(AppState { runtime, env_id })
 }
 
