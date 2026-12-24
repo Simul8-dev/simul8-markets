@@ -1,0 +1,154 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Simul8:Markets",
+    "description": "Simul8:Markets - the market venue, FIX/OUCH order-entry and venue feed simulator",
+    "license": {
+      "name": "MIT OR Apache-2.0",
+      "identifier": "MIT OR Apache-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/feed/itches": {
+      "post": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "`POST /v1/feed/itches` - build one ITCH BBO record from explicit values\n(MKT-5).",
+        "operationId": "itches",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The ITCH record hex"
+          }
+        }
+      }
+    },
+    "/v1/feed/script": {
+      "post": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "`POST /v1/feed/script` - build one scripted ITCH BBO path for a symbol\n(MKT-1).",
+        "description": "# Errors\nReturns 422 when the scene is unknown, the price is malformed or the step\ncount is out of range.",
+        "operationId": "script",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scripted ITCH records"
+          },
+          "422": {
+            "description": "Unknown scene or malformed price"
+          }
+        }
+      }
+    },
+    "/v1/fix/answer": {
+      "post": {
+        "tags": [
+          "fix"
+        ],
+        "summary": "`POST /v1/fix/answer` - answer one FIX 4.2 inbound message with the venue's\noutbound frames (MKT-2, MKT-3).",
+        "description": "# Errors\nReturns 422 when the inbound message cannot be decoded or the scene is\nunknown.",
+        "operationId": "answer_messages",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The venue's outbound FIX frames"
+          },
+          "422": {
+            "description": "Malformed message or unknown scene"
+          }
+        }
+      }
+    },
+    "/v1/fix/parse": {
+      "post": {
+        "tags": [
+          "fix"
+        ],
+        "summary": "`POST /v1/fix/parse` - decode a FIX frame into its fields (MKT-2).",
+        "operationId": "parse_frame",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The decoded fields"
+          },
+          "422": {
+            "description": "Malformed frame"
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "`GET /v1/health` - liveness probe.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Service is alive"
+          }
+        }
+      }
+    },
+    "/v1/ouch/answer": {
+      "post": {
+        "tags": [
+          "ouch"
+        ],
+        "summary": "`POST /v1/ouch/answer` - answer one OUCH 3.1 inbound packet with the venue's\noutbound packet (MKT-4).",
+        "description": "# Errors\nReturns 422 when the packet is not hex or the scene is unknown.",
+        "operationId": "answer_packet",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The venue's outbound OUCH packet"
+          },
+          "422": {
+            "description": "Malformed packet or unknown scene"
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}

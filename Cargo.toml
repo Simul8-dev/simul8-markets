@@ -10,7 +10,7 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Simul8-dev/simul8-markets"
 rust-version = "1.85"
-description = "Simul8:Markets - the HTTP SMTP relay gateway and signed webhook receiver simulator"
+description = "Simul8:Markets - the market venue, FIX/OUCH order-entry and venue feed simulator"
 
 [[bin]]
 name = "simul8-markets"
